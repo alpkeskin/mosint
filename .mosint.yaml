@@ -1,0 +1,13 @@
+# Mosint project config
+# Profile: littlemoose — safe, minimal defaults. Add secrets elsewhere.
+profiles:
+  littlemoose:
+    description: "Personal profile for littlemoose"
+    default_repo: "alpkeskin/mosint"
+    default_branch: "master"
+    editor: "code"
+    telemetry: false
+    preferences:
+      auto_open_pr: false
+      run_preflight_checks: true
+# To add credentials or API keys, store them in a secure secrets manager and reference here as needed.

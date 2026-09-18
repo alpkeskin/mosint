@@ -51,3 +51,9 @@ func (s *Spinner) StopFail() {
 func (s *Spinner) SetMessage(message string) {
 	s.spinner.Message(message)
 }
+
+// StopFailMessage must be called before StopFail; yacspin drops a Message set
+// on an already-stopped spinner.
+func (s *Spinner) StopFailMessage(message string) {
+	s.spinner.StopFailMessage(message)
+}

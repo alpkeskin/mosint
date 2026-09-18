@@ -17,17 +17,26 @@ import (
 
 type BreachDirectory struct {
 	Response BreachDirectoryResponse
+	Err      string
 }
+
+// defaultMaxResults caps printing when the config predates
+// breach_directory_max_results; a common address matches thousands of rows.
+const defaultMaxResults = 20
 
 type BreachDirectoryResponse struct {
 	Success bool `json:"success"`
 	Found   int  `json:"found"`
 	Result  []struct {
-		HasPassword bool     `json:"has_password"`
-		Sources     []string `json:"sources"`
-		Password    string   `json:"password,omitempty"`
-		Sha1        string   `json:"sha1,omitempty"`
-		Hash        string   `json:"hash,omitempty"`
+		// The API sends "hash_password" on entries that carry a password and
+		// "has_password" on those that do not, never both, so detecting one
+		// requires reading either name.
+		HashPassword bool   `json:"hash_password"`
+		HasPassword  bool   `json:"has_password"`
+		Sources      string `json:"sources"`
+		Password     string `json:"password,omitempty"`
+		Sha1         string `json:"sha1,omitempty"`
+		Hash         string `json:"hash,omitempty"`
 	} `json:"result"`
 }
 
@@ -41,8 +50,7 @@ func (b *BreachDirectory) Lookup(email string) {
 
 	key := config.Cfg.Services.BreachDirectoryApiKey
 	if strings.EqualFold(key, "") {
-		spinner.StopFail()
-		spinner.SetMessage("BreachDirectory Api Key is empty")
+		b.fail(spinner, "BreachDirectory Api Key is empty")
 		return
 	}
 
@@ -51,8 +59,7 @@ func (b *BreachDirectory) Lookup(email string) {
 	req, err := http.NewRequest("GET", url, nil)
 
 	if err != nil {
-		spinner.StopFail()
-		spinner.SetMessage(err.Error())
+		b.fail(spinner, err.Error())
 		return
 	}
 
@@ -63,8 +70,7 @@ func (b *BreachDirectory) Lookup(email string) {
 	resp, err := client.Do(req)
 
 	if err != nil {
-		spinner.StopFail()
-		spinner.SetMessage(err.Error())
+		b.fail(spinner, err.Error())
 		return
 	}
 
@@ -72,8 +78,22 @@ func (b *BreachDirectory) Lookup(email string) {
 	body, err := io.ReadAll(resp.Body)
 
 	if err != nil {
-		spinner.StopFail()
-		spinner.SetMessage(err.Error())
+		b.fail(spinner, err.Error())
+		return
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		var apiErr struct {
+			Message string `json:"message"`
+		}
+		json.Unmarshal(body, &apiErr)
+
+		reason := apiErr.Message
+		if strings.EqualFold(reason, "") {
+			reason = resp.Status
+		}
+
+		b.fail(spinner, reason)
 		return
 	}
 
@@ -81,13 +101,18 @@ func (b *BreachDirectory) Lookup(email string) {
 	err = json.Unmarshal(body, &response)
 
 	if err != nil {
-		spinner.StopFail()
-		spinner.SetMessage(err.Error())
+		b.fail(spinner, err.Error())
 		return
 	}
 
 	b.Response = response
 	spinner.Stop()
+}
+
+func (b *BreachDirectory) fail(spinner *spinner.Spinner, message string) {
+	b.Err = message
+	spinner.StopFailMessage(message)
+	spinner.StopFail()
 }
 
 func (b *BreachDirectory) Print() {
@@ -97,22 +122,34 @@ func (b *BreachDirectory) Print() {
 	}
 
 	if !b.Response.Success {
-		fmt.Println(color.RedString("[!]"), "BreachDirectory Internal Error")
+		reason := b.Err
+		if strings.EqualFold(reason, "") {
+			reason = "no results returned"
+		}
+		fmt.Println(color.RedString("[!]"), "BreachDirectory lookup failed:", reason)
 		return
 	}
 
+	max := config.Cfg.Settings.BreachDirectoryMaxResults
+	if max <= 0 {
+		max = defaultMaxResults
+	}
+
 	fmt.Println("[*] Breached Sources and Passwords")
-	for _, v := range b.Response.Result {
-		for _, v2 := range v.Sources {
-			fmt.Println(color.GreenString("[+]"), v2)
+	for n, v := range b.Response.Result {
+		if n >= max {
+			fmt.Printf("%s %d more result(s) not shown; raise breach_directory_max_results to see them\n",
+				color.YellowString("[!]"), len(b.Response.Result)-n)
+			break
 		}
-		if v.HasPassword {
+
+		fmt.Println(color.GreenString("[+]"), v.Sources)
+		if v.HashPassword || v.HasPassword {
 			fmt.Println("[*] Password")
 			fmt.Println(color.GreenString("[+]"), v.Password)
 			fmt.Println(color.GreenString("[+]"), v.Sha1)
 			fmt.Println(color.GreenString("[+]"), v.Hash)
-		}
-		if !v.HasPassword {
+		} else {
 			fmt.Println(color.RedString("[!]"), "Password Not Found")
 		}
 	}

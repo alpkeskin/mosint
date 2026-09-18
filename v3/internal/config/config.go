@@ -20,7 +20,8 @@ type Config struct {
 		HaveIBeenPwnedApiKey  string `yaml:"haveibeenpwned_api_key"`
 	}
 	Settings struct {
-		IntelXMaxResults int `yaml:"intelx_max_results"`
+		IntelXMaxResults          int `yaml:"intelx_max_results"`
+		BreachDirectoryMaxResults int `yaml:"breach_directory_max_results"`
 	}
 }
 

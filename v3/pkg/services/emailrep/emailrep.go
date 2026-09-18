@@ -17,6 +17,7 @@ import (
 
 type Emailrep struct {
 	Response EmailRepResponse
+	Err      string
 }
 
 type EmailRepResponse struct {
@@ -62,8 +63,7 @@ func (e *Emailrep) Lookup(email string) {
 
 	key := config.Cfg.Services.EmailRepApiKey
 	if strings.EqualFold(key, "") {
-		spinner.StopFail()
-		spinner.SetMessage("EmailRep Api Key is empty")
+		e.fail(spinner, "EmailRep Api Key is empty")
 		return
 	}
 
@@ -71,8 +71,7 @@ func (e *Emailrep) Lookup(email string) {
 	req, err := http.NewRequest("GET", url, nil)
 
 	if err != nil {
-		spinner.StopFail()
-		spinner.SetMessage(err.Error())
+		e.fail(spinner, err.Error())
 		return
 	}
 
@@ -82,24 +81,49 @@ func (e *Emailrep) Lookup(email string) {
 	resp, err := client.Do(req)
 
 	if err != nil {
-		spinner.StopFail()
-		spinner.SetMessage(err.Error())
-		return
-	}
-
-	body, err := io.ReadAll(resp.Body)
-
-	if err != nil {
-		spinner.StopFail()
-		spinner.SetMessage(err.Error())
+		e.fail(spinner, err.Error())
 		return
 	}
 
 	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+
+	if err != nil {
+		e.fail(spinner, err.Error())
+		return
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		var apiErr struct {
+			Reason string `json:"reason"`
+		}
+		json.Unmarshal(body, &apiErr)
+
+		reason := apiErr.Reason
+		if strings.EqualFold(reason, "") {
+			reason = resp.Status
+		}
+
+		e.fail(spinner, reason)
+		return
+	}
+
 	var response EmailRepResponse
-	json.Unmarshal(body, &response)
+	err = json.Unmarshal(body, &response)
+
+	if err != nil {
+		e.fail(spinner, err.Error())
+		return
+	}
+
 	e.Response = response
 	spinner.Stop()
+}
+
+func (e *Emailrep) fail(spinner *spinner.Spinner, message string) {
+	e.Err = message
+	spinner.StopFailMessage(message)
+	spinner.StopFail()
 }
 
 func (e *Emailrep) Print() {
@@ -109,7 +133,11 @@ func (e *Emailrep) Print() {
 	}
 
 	if e.Response.Email == "" {
-		fmt.Println(color.RedString("[!]"), "EmailRep Internal Error")
+		reason := e.Err
+		if strings.EqualFold(reason, "") {
+			reason = "empty response from API"
+		}
+		fmt.Println(color.RedString("[!]"), "EmailRep lookup failed:", reason)
 		return
 	}
 

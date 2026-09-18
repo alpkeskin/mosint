@@ -10,3 +10,4 @@ services:
 
 settings:
   intelx_max_results: 20
+  breach_directory_max_results: 20

@@ -12,7 +12,6 @@ import (
 	"github.com/alpkeskin/mosint/v3/pkg/services/hunter"
 	"github.com/alpkeskin/mosint/v3/pkg/services/intelx"
 	"github.com/alpkeskin/mosint/v3/pkg/services/ipapi"
-	"github.com/alpkeskin/mosint/v3/pkg/services/psbdmp"
 	"github.com/alpkeskin/mosint/v3/pkg/social/instagram"
 	"github.com/alpkeskin/mosint/v3/pkg/social/spotify"
 	"github.com/alpkeskin/mosint/v3/pkg/social/twitter"
@@ -29,7 +28,6 @@ type Runner struct {
 	HunterC          *hunter.Hunter
 	IntelxC          *intelx.Intelx
 	IpApiC           *ipapi.Ipapi
-	PsbdmpC          *psbdmp.Psbdmp
 	InstagramC       *instagram.Instagram
 	SpotifyC         *spotify.Spotify
 	TwitterC         *twitter.Twitter
@@ -46,7 +44,6 @@ func New(email string) *Runner {
 		HunterC:          hunter.New(),
 		IntelxC:          intelx.New(),
 		IpApiC:           ipapi.New(),
-		PsbdmpC:          psbdmp.New(),
 		InstagramC:       instagram.New(),
 		SpotifyC:         spotify.New(),
 		TwitterC:         twitter.New(),
@@ -64,13 +61,12 @@ func (c *Runner) Start() {
 		c.HunterC.Lookup,
 		c.IntelxC.Search,
 		c.IpApiC.GetInfo,
-		c.PsbdmpC.Search,
 		c.InstagramC.Check,
 		c.SpotifyC.Check,
 		c.TwitterC.Check,
 	}
 
-	wp := workerpool.New(12)
+	wp := workerpool.New(len(runners))
 	for _, runner := range runners {
 		runner := runner
 		wp.Submit(func() {
@@ -94,9 +90,6 @@ func (c *Runner) Print() {
 	c.InstagramC.Print()
 	c.SpotifyC.Print()
 	c.TwitterC.Print()
-
-	println()
-	c.PsbdmpC.Print()
 
 	println()
 	c.IntelxC.Print()

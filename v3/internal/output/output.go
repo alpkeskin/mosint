@@ -35,7 +35,6 @@ type jsonOutput struct {
 	Hunter          hunter.HunterResponse                   `json:"hunter"`
 	IpApi           ipapi.IpApiResponse                     `json:"ipapi"`
 	IntelX          []string                                `json:"intelx"`
-	PsbDmp          []string                                `json:"psbdmp"`
 	InstagramExists bool                                    `json:"instagram_exists"`
 	SpotifyExists   bool                                    `json:"spotify_exists"`
 	TwitterExists   bool                                    `json:"twitter_exists"`
@@ -60,7 +59,6 @@ func (o *Output) JSON(runner *runner.Runner) {
 		Hunter:          runner.HunterC.Response,
 		IpApi:           runner.IpApiC.Response,
 		IntelX:          runner.IntelxC.Response,
-		PsbDmp:          runner.PsbdmpC.Urls,
 		InstagramExists: runner.InstagramC.Exists,
 		SpotifyExists:   runner.SpotifyC.Exists,
 		TwitterExists:   runner.TwitterC.Exists,

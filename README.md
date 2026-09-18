@@ -34,7 +34,6 @@ Mosint is an automated email osint tool written in Go that allows you investigat
  - Checking **Social Media** Accounts 
  - Checking **data breaches** and **password leaks**
  - Finding **related** emails and domains
- - Scanning **pastebin dumps**
  - Google Search
  - DNS/IP Lookup
  - Output to **JSON** file
@@ -53,8 +52,6 @@ go install -v github.com/alpkeskin/mosint/v3/cmd/mosint@latest
 | [ipapi.co](https://ipapi.co/) - Public | More Information About Domain | :white\_check\_mark: |
 | [hunter.io](https://hunter.io/) - Public | Related Emails | :white\_check\_mark: :key: |
 | [emailrep.io](https://emailrep.io/) - Public | Breached Sites Names | :white\_check\_mark: :key: |
-| [scylla.so](https://scylla.so/) - Public | Database Leaks | :construction: |
-| [psbdmp.ws](https://psbdmp.ws/) - Public | Pastebin Dumps | :white\_check\_mark: :key: |
 | [Intelligence X](https://intelx.io/)| Password Leaks | :white\_check\_mark: :key: |
 | [BreachDirectory](https://breachdirectory.org/)| Password Leaks | :white\_check\_mark: :key: |
 | [HaveIBeenPwned](https://haveibeenpwned.com/)| Password Leaks | :white\_check\_mark: :key: |

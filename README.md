@@ -113,11 +113,14 @@ go install github.com/alpkeskin/mosint/v4/cmd/mosint@latest
 mosint scan someone@example.com
 ```
 
-Or run the API and MCP server with Docker:
+Prebuilt binaries for Linux, macOS and Windows are on the
+[releases page](https://github.com/alpkeskin/mosint/releases/latest).
+
+Or use the Docker image (amd64 and arm64), for a scan or for the API and MCP server:
 
 ```bash
-docker build -t mosint .
-docker run --rm -e MOSINT_TOKEN=change-me -p 8080:8080 mosint
+docker run --rm ghcr.io/alpkeskin/mosint scan someone@example.com
+docker run --rm -e MOSINT_TOKEN=change-me -p 8080:8080 ghcr.io/alpkeskin/mosint
 ```
 
 A scan prints the graph as a tree. Each line is one relationship, `(possible)`

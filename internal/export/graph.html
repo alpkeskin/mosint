@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mosint graph</title>
+<style>
+  :root { --bg:#0f1115; --panel:#161920; --line:#262a33; --text:#e6e8eb; --muted:#8b919c; --accent:#7aa2f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; height:100vh; display:grid; grid-template-columns:1fr 340px; grid-template-rows:auto 1fr;
+         background:var(--bg); color:var(--text); font:14px/1.5 ui-sans-serif, system-ui, sans-serif; }
+  header { grid-column:1/-1; display:flex; gap:16px; align-items:baseline; padding:12px 20px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0; font-weight:600; }
+  header .seed { font-family:ui-monospace, monospace; color:var(--accent); }
+  header .legend { margin-left:auto; color:var(--muted); font-size:12px; display:flex; gap:16px; }
+  .legend i { display:inline-block; width:22px; vertical-align:middle; margin-right:6px; border-top:2px solid var(--muted); }
+  .legend i.possible { border-top-style:dashed; }
+  #cy { min-height:0; }
+  aside { border-left:1px solid var(--line); background:var(--panel); padding:16px 20px; overflow:auto; }
+  aside h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; font-weight:600; }
+  aside .value { font-family:ui-monospace, monospace; word-break:break-all; margin-bottom:16px; }
+  .ev { border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:8px; }
+  .ev .meta { color:var(--muted); font-size:12px; }
+  .ev a { color:var(--accent); word-break:break-all; }
+  .status-possible { color:#e0af68; }
+  .errors { color:#f7768e; font-size:12px; margin-top:16px; }
+  @media (max-width: 800px) { body { grid-template-columns:1fr; grid-template-rows:auto 60vh auto; } aside { border-left:0; border-top:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>mosint</h1>
+  <span class="seed" id="seed"></span>
+  <span class="legend"><span><i></i>observed</span><span><i class="possible"></i>possible (lead, not fact)</span></span>
+</header>
+<div id="cy" role="img" aria-label="Identity graph. Select a node or edge to see its evidence in the side panel."></div>
+<aside id="panel" aria-live="polite"></aside>
+
+<script id="data" type="application/json">{{.}}</script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.35.1/dist/cytoscape.min.js"
+        integrity="sha384-pT6fKPailJifTmIa6GL1xAvPlHg4V4qSyBkIqkm+5COPhcCegbxvDjXt81Pgm3uU" crossorigin="anonymous"></script>
+<script>
+const g = JSON.parse(document.getElementById('data').textContent);
+const evidence = Object.fromEntries((g.evidence || []).map(e => [e.id, e]));
+const entity = Object.fromEntries(g.entities.map(e => [e.id, e]));
+const colors = { email:'#7aa2f7', domain:'#9ece6a', public_profile:'#bb9af7', username:'#7dcfff',
+                 name:'#e0af68', pgp_key:'#ff9e64', mail_server:'#73daca', exposure:'#f7768e', breach:'#f7768e',
+                 organization:'#2ac3de', location:'#c0caf5', website:'#b4f9f8', service:'#9d7cd8', trait:'#565f89',
+                 registrar:'#41a6b5', network:'#a9b1d6', ip:'#a9b1d6', web_page:'#b4f9f8', reputation:'#ff9e64' };
+const short = v => { v = v.replace(/^https?:\/\/(www\.)?/, ''); return v.length > 34 ? v.slice(0, 32) + '…' : v; };
+
+document.getElementById('seed').textContent = entity[g.seed].value;
+
+// Built with textContent only: provider data is untrusted.
+function el(tag, text, cls) { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
+const panel = document.getElementById('panel');
+
+function showEvidence(title, value, ids, status) {
+  panel.replaceChildren(el('h2', title), el('div', value, 'value'));
+  if (status) panel.append(el('div', 'status: ' + status, status === 'possible' ? 'status-possible' : ''));
+  if (ids && ids.length) panel.append(el('h2', 'Evidence'));
+  for (const id of ids || []) {
+    const e = evidence[id]; if (!e) continue;
+    const box = el('div', '', 'ev');
+    box.append(el('div', id + ' · ' + e.provider + ' · ' + new Date(e.observed_at).toLocaleString(), 'meta'));
+    if (e.note) box.append(el('div', e.note));
+    if (e.source) {
+      if (/^https?:\/\//.test(e.source)) { const a = el('a', e.source); a.href = e.source; a.rel = 'noopener noreferrer'; a.target = '_blank'; box.append(a); }
+      else box.append(el('div', e.source, 'meta'));
+    }
+    panel.append(box);
+  }
+}
+
+function showOverview() {
+  panel.replaceChildren(el('h2', 'Overview'),
+    el('div', g.entities.length + ' entities · ' + g.edges.length + ' relationships · ' + (g.evidence || []).length + ' evidence records'),
+    el('p', 'Select a node or edge to see the evidence behind it.', 'meta'));
+  for (const [p, msg] of Object.entries(g.errors || {})) panel.append(el('div', p + ': ' + msg, 'errors'));
+}
+
+const cy = cytoscape({
+  container: document.getElementById('cy'),
+  elements: [
+    ...g.entities.map(e => ({ data: { id: e.id, label: short(e.value), color: colors[e.type] || '#8b919c', seed: e.id === g.seed } })),
+    ...g.edges.map((e, i) => ({ data: { id: 'e' + i, source: e.from, target: e.to, label: e.type, status: e.status, ref: e } })),
+  ],
+  maxZoom: 1.4, // keeps labels readable on small graphs
+  layout: { name: 'cose', animate: false, padding: 40, randomize: false, nodeRepulsion: () => 400000, idealEdgeLength: () => 110, componentSpacing: 120 },
+  style: [
+    { selector: 'node', style: { 'background-color': 'data(color)', label: 'data(label)', color: '#e6e8eb',
+      'font-size': 11, 'text-valign': 'bottom', 'text-margin-y': 6, width: 18, height: 18 } },
+    { selector: 'node[?seed]', style: { width: 30, height: 30, 'border-width': 3, 'border-color': '#e6e8eb', 'font-weight': 600 } },
+    { selector: 'edge', style: { width: 1.5, 'line-color': '#4a505c', 'target-arrow-color': '#4a505c', 'target-arrow-shape': 'triangle',
+      'curve-style': 'bezier', label: 'data(label)', 'font-size': 9, color: '#8b919c', 'text-rotation': 'autorotate',
+      'text-opacity': 0, 'text-background-color': '#0f1115', 'text-background-opacity': 0, 'text-background-padding': 2 } },
+    { selector: 'edge.hover, edge:selected', style: { 'text-opacity': 1, 'text-background-opacity': 1 } },
+    { selector: 'edge[status = "possible"]', style: { 'line-style': 'dashed', 'line-color': '#e0af68', 'target-arrow-color': '#e0af68' } },
+    { selector: ':selected', style: { 'border-width': 3, 'border-color': '#7aa2f7', 'line-color': '#7aa2f7', 'target-arrow-color': '#7aa2f7' } },
+  ],
+});
+
+// A node's evidence is the evidence of the edges that point to it.
+cy.on('tap', 'node', ev => {
+  const e = entity[ev.target.id()];
+  const ids = g.edges.filter(x => x.to === e.id).flatMap(x => x.evidence);
+  showEvidence(e.type.replace('_', ' '), e.value, ids);
+});
+cy.on('tap', 'edge', ev => {
+  const r = ev.target.data('ref');
+  showEvidence(r.type, entity[r.from].value + ' → ' + entity[r.to].value, r.evidence, r.status);
+});
+cy.on('tap', ev => { if (ev.target === cy) showOverview(); });
+cy.on('mouseover', 'edge', ev => ev.target.addClass('hover'));
+cy.on('mouseout', 'edge', ev => ev.target.removeClass('hover'));
+showOverview();
+</script>
+</body>
+</html>

@@ -1,12 +1,2 @@
-# .gitignore
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-*.test
-*.out
-go.work
+/mosint
 .DS_Store
-*.log
-Makefile

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <meta name="render-size" content="1080x616">
+  <title>mosint · Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #ffffff; color: #111111;
+      width: 1080px; padding: 40px; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #5c5c5c; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.02em;
+      line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <p class="eyebrow">Architecture · mosint</p>
+  <h1>How mosint works</h1>
+    <svg viewBox="0 56 1000 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+      <title id="architecture-title">How mosint works</title>
+      <desc id="architecture-desc">Architecture: an email enters through the CLI, REST API, MCP server or Maltego and reaches the scan engine. The engine asks public sources through a 24 hour answer cache and turns their answers into an evidence graph. The graph is rendered to exports and can be saved as a snapshot; the monitor compares snapshots and rescans on a schedule.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5c5c5c"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#556100"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2a78d6"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+
+        <!-- Arrows (behind nodes) -->
+        <path d="M 160,248 H 214" fill="none" stroke="#2a78d6" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M 376,248 H 430" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 520,208 V 138" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 608,104 H 702" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 608,248 H 702" fill="none" stroke="#556100" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <path d="M 804,288 V 350" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 704,272 H 664 Q 656,272 656,280 V 376 Q 656,384 648,384 H 610" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 432,384 H 378" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 296,352 V 282" fill="none" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- Arrow labels -->
+        <rect x="168" y="228" width="38" height="12" rx="2" fill="#ffffff"/>
+        <text x="187" y="237" fill="#2a78d6" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EMAIL</text>
+        <rect x="507" y="166" width="26" height="12" rx="2" fill="#ffffff"/>
+        <text x="520" y="175" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ASK</text>
+        <rect x="630" y="84" width="50" height="12" rx="2" fill="#ffffff"/>
+        <text x="655" y="93" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ON MISS</text>
+        <rect x="636" y="228" width="38" height="12" rx="2" fill="#ffffff"/>
+        <text x="655" y="237" fill="#556100" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FACTS</text>
+        <rect x="782" y="313" width="44" height="12" rx="2" fill="#ffffff"/>
+        <text x="804" y="322" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RENDER</text>
+        <rect x="634" y="322" width="44" height="12" rx="2" fill="#ffffff"/>
+        <text x="656" y="331" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">--SAVE</text>
+        <rect x="389" y="364" width="32" height="12" rx="2" fill="#ffffff"/>
+        <text x="405" y="373" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DIFF</text>
+        <rect x="253" y="311" width="86" height="12" rx="2" fill="#ffffff"/>
+        <text x="296" y="320" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EVERY N HOURS</text>
+
+        <!-- Nodes -->
+        <rect x="40" y="216" width="120" height="64" rx="6" fill="#ffffff"/>
+        <rect x="40" y="216" width="120" height="64" rx="6" fill="rgba(92,92,92,0.10)" stroke="#8a8a8a" stroke-width="1"/>
+        <rect x="48" y="224" width="26" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.22)" stroke-width="0.8"/>
+        <text x="61" y="233" fill="#8a8a8a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">YOU</text>
+        <text x="100" y="254" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">An email</text>
+        <text x="100" y="269" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">seed of every scan</text>
+        <rect x="216" y="216" width="160" height="64" rx="6" fill="#ffffff"/>
+        <rect x="216" y="216" width="160" height="64" rx="6" fill="rgba(17,17,17,0.03)" stroke="rgba(17,17,17,0.30)" stroke-width="1"/>
+        <rect x="224" y="224" width="38" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.22)" stroke-width="0.8"/>
+        <text x="243" y="233" fill="#8a8a8a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ENTRY</text>
+        <text x="296" y="254" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">CLI · API · MCP</text>
+        <text x="296" y="269" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">and a Maltego transform</text>
+        <rect x="432" y="208" width="176" height="80" rx="6" fill="#ffffff"/>
+        <rect x="432" y="208" width="176" height="80" rx="6" fill="rgba(214,227,111,0.28)" stroke="#556100" stroke-width="1"/>
+        <rect x="440" y="216" width="20" height="12" rx="2" fill="transparent" stroke="rgba(85,97,0,0.50)" stroke-width="0.8"/>
+        <text x="450" y="225" fill="#556100" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GO</text>
+        <text x="520" y="254" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Scan engine</text>
+        <text x="520" y="269" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">two passes · corroborate</text>
+        <rect x="432" y="72" width="176" height="64" rx="6" fill="#ffffff"/>
+        <rect x="432" y="72" width="176" height="64" rx="6" fill="rgba(17,17,17,0.05)" stroke="#5c5c5c" stroke-width="1"/>
+        <rect x="440" y="80" width="38" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.40)" stroke-width="0.8"/>
+        <text x="459" y="89" fill="#5c5c5c" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CACHE</text>
+        <text x="520" y="110" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Answer cache</text>
+        <text x="520" y="125" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">24h · per provider config</text>
+        <rect x="704" y="72" width="200" height="64" rx="6" fill="#ffffff"/>
+        <rect x="704" y="72" width="200" height="64" rx="6" fill="rgba(17,17,17,0.03)" stroke="rgba(17,17,17,0.30)" stroke-width="1"/>
+        <rect x="712" y="80" width="50" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.22)" stroke-width="0.8"/>
+        <text x="737" y="89" fill="#8a8a8a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SOURCES</text>
+        <text x="804" y="110" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Public sources</text>
+        <text x="804" y="125" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">14 providers · 11 keyless</text>
+        <rect x="704" y="208" width="200" height="80" rx="6" fill="#ffffff"/>
+        <rect x="704" y="208" width="200" height="80" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <rect x="712" y="216" width="38" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.40)" stroke-width="0.8"/>
+        <text x="731" y="225" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GRAPH</text>
+        <text x="804" y="254" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Evidence graph</text>
+        <text x="804" y="269" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">every edge cites its source</text>
+        <rect x="704" y="352" width="200" height="64" rx="6" fill="#ffffff"/>
+        <rect x="704" y="352" width="200" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <rect x="712" y="360" width="26" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.40)" stroke-width="0.8"/>
+        <text x="725" y="369" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OUT</text>
+        <text x="804" y="390" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Exports</text>
+        <text x="804" y="405" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tree · html · md · json · csv</text>
+        <rect x="432" y="352" width="176" height="64" rx="6" fill="#ffffff"/>
+        <rect x="432" y="352" width="176" height="64" rx="6" fill="rgba(17,17,17,0.05)" stroke="#5c5c5c" stroke-width="1"/>
+        <rect x="440" y="360" width="32" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.40)" stroke-width="0.8"/>
+        <text x="456" y="369" fill="#5c5c5c" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DISK</text>
+        <text x="520" y="390" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Snapshots</text>
+        <text x="520" y="405" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">~/.mosint/scans</text>
+        <rect x="216" y="352" width="160" height="64" rx="6" fill="#ffffff"/>
+        <rect x="216" y="352" width="160" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <rect x="224" y="360" width="26" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.40)" stroke-width="0.8"/>
+        <text x="237" y="369" fill="#111111" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JOB</text>
+        <text x="296" y="390" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Monitor</text>
+        <text x="296" y="405" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">diff · webhook on change</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="452" x2="960" y2="452" stroke="rgba(17,17,17,0.12)" stroke-width="0.8"/>
+        <rect x="40" y="468" width="24" height="12" rx="2" fill="rgba(214,227,111,0.28)" stroke="#556100" stroke-width="1"/>
+        <text x="72" y="477" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">mosint core</text>
+        <rect x="160" y="468" width="24" height="12" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="192" y="477" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">Component</text>
+        <rect x="272" y="468" width="24" height="12" rx="2" fill="rgba(17,17,17,0.05)" stroke="#5c5c5c" stroke-width="1"/>
+        <text x="304" y="477" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">On disk</text>
+        <rect x="372" y="468" width="24" height="12" rx="2" fill="rgba(17,17,17,0.03)" stroke="rgba(17,17,17,0.30)" stroke-width="1"/>
+        <text x="404" y="477" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">Interface / external</text>
+        <path d="M 528,474 H 552" fill="none" stroke="#556100" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="560" y="477" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">Evidence</text>
+        <path d="M 632,474 H 656" fill="none" stroke="#5c5c5c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="664" y="477" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">Scheduled</text>
+      </svg>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=800">
+  <meta name="render-size" content="800x888">
+  <title>mosint · From lead to fact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #ffffff; color: #111111;
+      width: 800px; padding: 40px; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #5c5c5c; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.02em;
+      line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <p class="eyebrow">Flowchart · mosint</p>
+  <h1>How a lead becomes a fact</h1>
+    <svg viewBox="180 24 720 716" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="leads-title leads-desc">
+      <title id="leads-title">How a lead becomes a fact</title>
+      <desc id="leads-desc">Flowchart: the first pass asks every provider in parallel. If it found usernames, the second pass looks for the same username on seven sites and adds each match as a possible lead. A lead is upgraded to observed only when that profile carries a verified link, a Keybase proof or a dev.to sign-in, back to something the email is already tied to; otherwise it stays possible. Everything ends in the evidence graph.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5c5c5c"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#556100"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2a78d6"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+
+        <!-- Arrows (behind nodes) -->
+        <path d="M 400,88 V 118" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 400,168 V 198" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 500,248 H 812 Q 820,248 820,256 V 640 Q 820,648 812,648 H 482" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 400,296 V 326" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 400,376 V 406" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 500,456 H 578" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 660,480 V 624 Q 660,632 652,632 H 482" fill="none" stroke="#5c5c5c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 400,504 V 534" fill="none" stroke="#556100" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <path d="M 400,584 V 614" fill="none" stroke="#556100" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+        <!-- Arrow labels -->
+        <rect x="530" y="228" width="20" height="12" rx="2" fill="#ffffff"/>
+        <text x="540" y="237" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+        <rect x="387" y="305" width="26" height="12" rx="2" fill="#ffffff"/>
+        <text x="400" y="314" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="530" y="436" width="20" height="12" rx="2" fill="#ffffff"/>
+        <text x="540" y="445" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+        <rect x="387" y="513" width="26" height="12" rx="2" fill="#ffffff"/>
+        <text x="400" y="522" fill="#556100" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="759" y="440" width="122" height="12" rx="2" fill="#ffffff"/>
+        <text x="820" y="449" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">NOTHING TO PIVOT ON</text>
+
+        <!-- Nodes -->
+        <rect x="320" y="40" width="160" height="48" rx="24" fill="#ffffff"/>
+        <rect x="320" y="40" width="160" height="48" rx="24" fill="rgba(17,17,17,0.03)" stroke="rgba(17,17,17,0.30)" stroke-width="1"/>
+        <text x="400" y="68" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Email in</text>
+        <rect x="320" y="120" width="160" height="48" rx="6" fill="#ffffff"/>
+        <rect x="320" y="120" width="160" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="400" y="144" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Pass 1 · providers</text>
+        <text x="400" y="158" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">in parallel · 10s each</text>
+        <polygon points="400,200 500,248 400,296 300,248" fill="#ffffff"/>
+        <polygon points="400,200 500,248 400,296 300,248" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="400" y="246" fill="#111111" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Usernames</text>
+        <text x="400" y="260" fill="#111111" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">found?</text>
+        <rect x="320" y="328" width="160" height="48" rx="6" fill="#ffffff"/>
+        <rect x="320" y="328" width="160" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="400" y="352" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Pass 2 · profiles</text>
+        <text x="400" y="366" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">same name on 7 sites</text>
+        <polygon points="400,408 500,456 400,504 300,456" fill="#ffffff"/>
+        <polygon points="400,408 500,456 400,504 300,456" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="400" y="454" fill="#111111" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Verified link back</text>
+        <text x="400" y="468" fill="#111111" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">to the email?</text>
+        <rect x="580" y="432" width="160" height="48" rx="6" fill="#ffffff"/>
+        <rect x="580" y="432" width="160" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="660" y="456" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Stays possible</text>
+        <text x="660" y="470" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">a lead, never proof</text>
+        <rect x="320" y="536" width="160" height="48" rx="6" fill="#ffffff"/>
+        <rect x="320" y="536" width="160" height="48" rx="6" fill="rgba(214,227,111,0.28)" stroke="#556100" stroke-width="1"/>
+        <text x="400" y="560" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Upgraded to observed</text>
+        <text x="400" y="574" fill="#5c5c5c" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Keybase · dev.to sign-in</text>
+        <rect x="320" y="616" width="160" height="48" rx="24" fill="#ffffff"/>
+        <rect x="320" y="616" width="160" height="48" rx="24" fill="rgba(214,227,111,0.28)" stroke="#556100" stroke-width="1"/>
+        <text x="400" y="644" fill="#111111" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Evidence graph</text>
+
+        <!-- Legend -->
+        <line x1="200" y1="688" x2="800" y2="688" stroke="rgba(17,17,17,0.12)" stroke-width="0.8"/>
+        <rect x="200" y="704" width="24" height="12" rx="6" fill="rgba(17,17,17,0.03)" stroke="rgba(17,17,17,0.30)" stroke-width="1"/>
+        <text x="232" y="713" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">Start / end</text>
+        <rect x="320" y="704" width="24" height="12" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="352" y="713" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">Step</text>
+        <polygon points="420,704 432,710 420,716 408,710" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+        <text x="440" y="713" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">Decision</text>
+        <path d="M 520,710 H 544" fill="none" stroke="#556100" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="552" y="713" fill="#5c5c5c" font-size="8.5" font-family="'Geist', sans-serif">Becomes evidence</text>
+      </svg>
+</body>
+</html>

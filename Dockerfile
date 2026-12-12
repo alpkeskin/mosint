@@ -1,18 +1,13 @@
-# Dockerfile for github.com/alpkeskin/mosint
-
-# Build
-FROM golang:1.21.0-alpine AS builder
-WORKDIR /app
-COPY . /app
-WORKDIR /app/v3
+FROM golang:1.26 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
 RUN go mod download
-RUN go build ./cmd/mosint
+COPY . .
+ARG VERSION=dev
+RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /mosint ./cmd/mosint
 
-# Release
-FROM alpine:3.18.3
-COPY --from=builder /app/v3/mosint /usr/local/bin/
-
-# Copy config file ( Change this to your own config file )
-COPY --from=builder /app/example-config.yaml /root/.mosint.yaml
-
-ENTRYPOINT ["mosint"]
+FROM gcr.io/distroless/static:nonroot
+COPY --from=build /mosint /mosint
+EXPOSE 8080
+ENTRYPOINT ["/mosint"]
+CMD ["serve", "--addr", ":8080"]

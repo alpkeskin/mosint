@@ -3,6 +3,12 @@
   <h1 align="center">
   mosint · Email OSINT, as an evidence graph
   </h1>
+  <a href="https://trendshift.io/repositories/4785?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-4785" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/4785?theme=dark"/>
+      <img src="https://trendshift.io/api/badge/repositories/4785" alt="alpkeskin%2Fmosint | Trendshift" width="250" height="55"/>
+    </picture>
+  </a>
 </div>
 
 <p align="center">
@@ -26,6 +32,25 @@
 </p>
 
 <img src="static/screenshot-graph.png" alt="mosint graph export: the scanned address in the middle, providers' findings around it, solid edges for observed facts, dashed edges for possible leads, and the evidence panel open on a selected lead">
+
+## 💎 Sponsors
+
+<table>
+  <tr>
+    <td width="200">
+      <a href="https://www.rapidproxy.io/?ref=alpkn" target="_blank" title="90M+ residential IPs across 195+ countries">
+        <img src="static/sponsors/rapidproxy.svg" width="200" alt="RapidProxy">
+      </a>
+    </td>
+    <td>
+    <a href="https://www.rapidproxy.io/?ref=alpkn" target="_blank">RapidProxy</a> offers 90M+ residential IPs across 195+ countries, starting at $0.55/GB. Enjoy rotating & sticky sessions, HTTP(S)/SOCKS5, flexible geo-targeting, and non-expiring traffic. Use code RAPID10: 10% off.
+    </td>
+  </tr>
+</table>
+
+<i><sub>Do you want to show your ad here? Become a sponsor [here](https://github.com/sponsors/alpkeskin).</sub></i>
+
+---
 
 ## 🎯 Overview
 

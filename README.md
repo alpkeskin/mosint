@@ -38,6 +38,19 @@
 <table>
   <tr>
     <td width="200">
+      <a href="https://leakcheck.io/?from=gh_mosint" target="_blank" title="Data breach search engine">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="static/sponsors/leakcheck-logo-on-dark.svg">
+          <img src="static/sponsors/leakcheck-logo-on-light.svg" width="180" alt="LeakCheck">
+        </picture>
+      </a>
+    </td>
+    <td>
+    <a href="https://leakcheck.io/?from=gh_mosint" target="_blank">LeakCheck</a> is a data breach search engine with over 10 billion leaked records from 1,400+ sources. Look up an e-mail, username, phone number or domain in the browser or through the API. Built into mosint as the <code>leakcheck</code> provider. Use code MOSINT: 20% off your first payment.
+    </td>
+  </tr>
+  <tr>
+    <td width="200">
       <a href="https://www.rapidproxy.io/?ref=alpkn" target="_blank" title="90M+ residential IPs across 195+ countries">
         <img src="static/sponsors/rapidproxy.svg" width="200" alt="RapidProxy">
       </a>
@@ -80,11 +93,12 @@ transform. Most sources work without API keys.
 </td>
 <td width="50%" valign="top">
 
-**🔌 Fourteen providers**
+**🔌 Fifteen providers**
 - Gravatar, DNS, PGP keys, GitHub, RDAP, IP and network
 - Leaked-credential corpora and infostealer logs, without the secrets
 - Public profiles on seven sites, by username
-- Optional keys for HIBP, Hunter and EmailRep
+- Named breaches from LeakCheck, with dates and exposed data types
+- Optional keys for HIBP, Hunter, EmailRep and LeakCheck
 
 </td>
 </tr>
@@ -247,6 +261,7 @@ enable more sources.
 | `hibp`        | full address                           | haveibeenpwned.com                   | `HIBP_API_KEY`       |
 | `hunter`      | registered domain only (skipped for free providers) | api.hunter.io           | `HUNTER_API_KEY`     |
 | `emailrep`    | full address                           | emailrep.io                          | `EMAILREP_API_KEY`   |
+| `leakcheck`   | full address                           | leakcheck.io                         | `LEAKCHECK_API_KEY` (optional) |
 | `accounts`    | full address (only with `--enumerate`) | firefox, twitter, chess.com, lastpass, adobe | |
 
 `mosint providers` prints this table from the code, so it is always current.
@@ -258,6 +273,13 @@ look up the registered domain (`example.edu`) and add a `PART_OF` edge.
 `breach` reads leaked passwords only to describe their shape (length and
 character classes). The values never enter the graph, the output or any log.
 `infostealer` reports only the fact of exposure, dates and service counts.
+
+`leakcheck` lists the breaches an address appears in, with each breach's date
+and the kinds of data it exposed. Without a key it uses
+[LeakCheck](https://leakcheck.io/?from=gh_mosint)'s free public API. With your
+own `LEAKCHECK_API_KEY` it uses the v2 API, which adds infostealer logs and
+shows the exposed data per breach. In both cases mosint reads only breach
+names, dates and field names. The leaked values themselves are never decoded.
 
 ### Account checks (`--enumerate`)
 

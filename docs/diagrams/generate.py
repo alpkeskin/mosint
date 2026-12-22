@@ -148,7 +148,7 @@ def architecture(variant):
     s += node(t, 216, 216, 160, 64, "ext", "ENTRY", "CLI · API · MCP", "and a Maltego transform")
     s += node(t, 432, 208, 176, 80, "focal", "GO", "Scan engine", "two passes · corroborate")
     s += node(t, 432, 72, 176, 64, "store", "CACHE", "Answer cache", "24h · per provider config")
-    s += node(t, 704, 72, 200, 64, "ext", "SOURCES", "Public sources", "14 providers · 11 keyless")
+    s += node(t, 704, 72, 200, 64, "ext", "SOURCES", "Public sources", "15 providers · 12 keyless")
     s += node(t, 704, 208, 200, 80, "backend", "GRAPH", "Evidence graph", "every edge cites its source")
     s += node(t, 704, 352, 200, 64, "backend", "OUT", "Exports", "tree · html · md · json · csv")
     s += node(t, 432, 352, 176, 64, "store", "DISK", "Snapshots", "~/.mosint/scans")

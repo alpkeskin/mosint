@@ -26,7 +26,8 @@ var canaries = map[string]canary{
 	"profiles":    {"torvalds", "SAME_USERNAME_AT"},
 	"hibp":        {"account-exists@hibp-integration-tests.com", "EXPOSED_IN"}, // HIBP's official test account
 	"hunter":      {"security@python.org", "BELONGS_TO"},
-	"emailrep":    {"bill@microsoft.com", "HAS_REPUTATION"}, // the example in EmailRep's docs
+	"emailrep":    {"bill@microsoft.com", "HAS_REPUTATION"},        // the example in EmailRep's docs
+	"leakcheck":   {"torvalds@linux-foundation.org", "EXPOSED_IN"}, // few records, so a keyed run stays under the 1 MiB body cap
 	"accounts":    {"test@gmail.com", "HAS_ACCOUNT_ON"},
 }
 

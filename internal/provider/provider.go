@@ -25,7 +25,7 @@ func Default() []Provider {
 		Gravatar{}, DNS{}, PGP{}, GitHub{Token: os.Getenv("GITHUB_TOKEN")},
 		Breach{}, Infostealer{}, Verify{}, IPAPI{}, RDAP{}, Profiles{},
 		HIBP{Key: os.Getenv("HIBP_API_KEY")}, Hunter{Key: os.Getenv("HUNTER_API_KEY")},
-		EmailRep{Key: os.Getenv("EMAILREP_API_KEY")},
+		EmailRep{Key: os.Getenv("EMAILREP_API_KEY")}, LeakCheck{Key: os.Getenv("LEAKCHECK_API_KEY")},
 	}
 }
 
@@ -37,6 +37,9 @@ func fetch(ctx context.Context, method, u string, jsonBody any, headers map[stri
 	}
 	return body, err
 }
+
+// UserAgent names mosint and its version on every request; main sets the version.
+var UserAgent = "mosint/dev"
 
 // request does one call with mosint's own User-Agent (never a browser one) and returns status and body.
 func request(ctx context.Context, method, u string, jsonBody any, headers map[string]string) (int, []byte, error) {
@@ -52,7 +55,7 @@ func request(ctx context.Context, method, u string, jsonBody any, headers map[st
 	if err != nil {
 		return 0, nil, err
 	}
-	req.Header.Set("User-Agent", "mosint/1.0")
+	req.Header.Set("User-Agent", UserAgent)
 	if jsonBody != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}

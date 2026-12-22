@@ -22,5 +22,6 @@ var Disclosures = map[string]Disclosure{
 	"hibp":        {"full address", "haveibeenpwned.com", "HIBP_API_KEY"},
 	"hunter":      {"registered domain only (skipped for free providers)", "api.hunter.io", "HUNTER_API_KEY"},
 	"emailrep":    {"full address", "emailrep.io", "EMAILREP_API_KEY"},
+	"leakcheck":   {"full address", "leakcheck.io", "LEAKCHECK_API_KEY (optional)"},
 	"accounts":    {"full address (only with --enumerate)", "firefox, twitter, chess.com, lastpass, adobe", ""},
 }

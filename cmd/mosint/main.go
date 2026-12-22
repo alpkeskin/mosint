@@ -32,6 +32,7 @@ func init() {
 	if bi, ok := debug.ReadBuildInfo(); ok && version == "dev" && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
 		version = bi.Main.Version
 	}
+	provider.UserAgent = "mosint/" + version
 }
 
 const usage = `mosint: email intelligence graph

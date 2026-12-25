@@ -51,6 +51,19 @@
   </tr>
   <tr>
     <td width="200">
+      <a href="https://netlas.io" target="_blank" title="Exposure Intelligence at Internet Scale">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="static/sponsors/netlas-logo-on-dark.png">
+          <img src="static/sponsors/netlas-logo-on-light.png" width="180" alt="Netlas">
+        </picture>
+      </a>
+    </td>
+    <td>
+    <a href="https://netlas.io" target="_blank">Netlas</a> is a technical atlas of the internet, purpose-built for security professionals. The platform delivers up-to-date scan data across the entire IPv4 address space and billions of domain names, enriched with vulnerability data, geolocation, registration records, and specialized security indicators. Built into mosint as the <code>netlas</code> provider.
+    </td>
+  </tr>
+  <tr>
+    <td width="200">
       <a href="https://www.rapidproxy.io/?ref=alpkn" target="_blank" title="90M+ residential IPs across 195+ countries">
         <img src="static/sponsors/rapidproxy.svg" width="200" alt="RapidProxy">
       </a>
@@ -93,12 +106,13 @@ transform. Most sources work without API keys.
 </td>
 <td width="50%" valign="top">
 
-**🔌 Fifteen providers**
+**🔌 Sixteen providers**
 - Gravatar, DNS, PGP keys, GitHub, RDAP, IP and network
 - Leaked-credential corpora and infostealer logs, without the secrets
 - Public profiles on seven sites, by username
 - Named breaches from LeakCheck, with dates and exposed data types
-- Optional keys for HIBP, Hunter, EmailRep and LeakCheck
+- Hosts, open ports and certificates behind the domain, from Netlas
+- Optional keys for HIBP, Hunter, EmailRep, LeakCheck and Netlas
 
 </td>
 </tr>
@@ -261,12 +275,13 @@ enable more sources.
 | `hibp`        | full address                           | haveibeenpwned.com                   | `HIBP_API_KEY`       |
 | `hunter`      | registered domain only (skipped for free providers) | api.hunter.io           | `HUNTER_API_KEY`     |
 | `emailrep`    | full address                           | emailrep.io                          | `EMAILREP_API_KEY`   |
-| `leakcheck`   | full address                           | leakcheck.io                         | `LEAKCHECK_API_KEY` (optional) |
+| `leakcheck` ([sponsor](https://leakcheck.io/?from=gh_mosint)) | full address | leakcheck.io   | `LEAKCHECK_API_KEY` (optional) |
+| `netlas` ([sponsor](https://netlas.io)) | registered domain only (skipped for free providers) | app.netlas.io | `NETLAS_API_KEY` |
 | `accounts`    | full address (only with `--enumerate`) | firefox, twitter, chess.com, lastpass, adobe | |
 
 `mosint providers` prints this table from the code, so it is always current.
-For an address on a subdomain, such as `cs.example.edu`, `rdap` and `hunter`
-look up the registered domain (`example.edu`) and add a `PART_OF` edge.
+For an address on a subdomain, such as `cs.example.edu`, `rdap`, `hunter`
+and `netlas` look up the registered domain (`example.edu`) and add a `PART_OF` edge.
 
 ### Leaked credentials
 
@@ -280,6 +295,14 @@ and the kinds of data it exposed. Without a key it uses
 own `LEAKCHECK_API_KEY` it uses the v2 API, which adds infostealer logs and
 shows the exposed data per breach. In both cases mosint reads only breach
 names, dates and field names. The leaked values themselves are never decoded.
+
+### Hosts behind the domain
+
+`netlas` asks [Netlas](https://netlas.io) which hosts its internet scans saw on
+the email's domain, and adds their IP addresses, open ports and TLS certificates
+to the graph. It needs your own `NETLAS_API_KEY` and reads the first 20 results,
+so a large domain is a sample, not a full inventory. mosint never connects to
+those hosts itself.
 
 ### Account checks (`--enumerate`)
 

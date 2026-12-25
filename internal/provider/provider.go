@@ -26,6 +26,7 @@ func Default() []Provider {
 		Breach{}, Infostealer{}, Verify{}, IPAPI{}, RDAP{}, Profiles{},
 		HIBP{Key: os.Getenv("HIBP_API_KEY")}, Hunter{Key: os.Getenv("HUNTER_API_KEY")},
 		EmailRep{Key: os.Getenv("EMAILREP_API_KEY")}, LeakCheck{Key: os.Getenv("LEAKCHECK_API_KEY")},
+		Netlas{Key: os.Getenv("NETLAS_API_KEY")},
 	}
 }
 

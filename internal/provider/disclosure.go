@@ -23,5 +23,9 @@ var Disclosures = map[string]Disclosure{
 	"hunter":      {"registered domain only (skipped for free providers)", "api.hunter.io", "HUNTER_API_KEY"},
 	"emailrep":    {"full address", "emailrep.io", "EMAILREP_API_KEY"},
 	"leakcheck":   {"full address", "leakcheck.io", "LEAKCHECK_API_KEY (optional)"},
+	"netlas":      {"registered domain only (skipped for free providers)", "app.netlas.io", "NETLAS_API_KEY"},
 	"accounts":    {"full address (only with --enumerate)", "firefox, twitter, chess.com, lastpass, adobe", ""},
 }
+
+// Sponsors links the providers whose companies sponsor mosint; "mosint providers" marks them.
+var Sponsors = map[string]string{"leakcheck": leakcheckLink, "netlas": netlasLink}

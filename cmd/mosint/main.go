@@ -67,7 +67,7 @@ Environment:
   GITHUB_TOKEN   optional, raises the GitHub limits
   HTTPS_PROXY, HTTP_PROXY, NO_PROXY
                  standard proxy variables, used when --proxy is not given
-  HIBP_API_KEY, HUNTER_API_KEY, EMAILREP_API_KEY
+  HIBP_API_KEY, HUNTER_API_KEY, EMAILREP_API_KEY, NETLAS_API_KEY
                  optional; each enables its provider
 `
 

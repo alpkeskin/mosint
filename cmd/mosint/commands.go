@@ -25,14 +25,14 @@ import (
 
 func runProviders([]string) {
 	tw := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(tw, "PROVIDER\tSENDS\tTO\tKEY")
+	fmt.Fprintln(tw, "PROVIDER\tSENDS\tTO\tKEY\tSPONSOR")
 	for _, p := range append(provider.Default(), provider.Enumerate()...) {
 		d := provider.Disclosures[p.Name()]
 		key := d.Key
 		if key == "" {
 			key = "-"
 		}
-		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\n", p.Name(), d.Sends, d.To, key)
+		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\n", p.Name(), d.Sends, d.To, key, provider.Sponsors[p.Name()])
 	}
 	tw.Flush()
 }

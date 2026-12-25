@@ -28,6 +28,7 @@ var canaries = map[string]canary{
 	"hunter":      {"security@python.org", "BELONGS_TO"},
 	"emailrep":    {"bill@microsoft.com", "HAS_REPUTATION"},        // the example in EmailRep's docs
 	"leakcheck":   {"torvalds@linux-foundation.org", "EXPOSED_IN"}, // few records, so a keyed run stays under the 1 MiB body cap
+	"netlas":      {"security@python.org", "HAS_OPEN_PORT"},
 	"accounts":    {"test@gmail.com", "HAS_ACCOUNT_ON"},
 }
 
